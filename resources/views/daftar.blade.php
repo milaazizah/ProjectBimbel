@@ -157,7 +157,7 @@
 
       <div class="button-group">
         <button type="submit" class="btn-primary">Kirim Pendaftaran</button>
-        <a href="/home" class="btn-outline">← Kembali ke Beranda</a>
+        <a href="/" class="btn-outline">← Kembali ke Beranda</a>
       </div>
     </form>
 

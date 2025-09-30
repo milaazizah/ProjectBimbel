@@ -3,12 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\HomeController;
 
-
-Route::get('/', function () {
-    return view('welcome');
-});
-
-Route::get('/home', [HomeController::class,'index']);
+Route::get('/', [HomeController::class,'index']);
 
 Route::get('/daftar', function (){
     return view('daftar');
