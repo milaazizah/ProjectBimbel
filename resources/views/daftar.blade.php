@@ -1,168 +1,169 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Formulir Pendaftaran Siswa</title>
-  <style>
-    /* Reset dasar */
-    body {
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      background: #f5f7fa;
-      margin: 0;
-      padding: 20px;
-      color: #333;
-    }
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Formulir Pendaftaran Siswa</title>
+    <style>
+        /* Reset dasar */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        }
 
-    /* Container utama supaya konten terpusat dan lebar sama */
-    .container {
-      max-width: 480px;
-      margin: 0 auto;
-      padding: 0 15px;
-    }
+        body {
+            background: #f3f4f6;
+            color: #333;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
 
-    h1 {
-      font-weight: 700;
-      font-size: 1.6rem;
-      margin-bottom: 8px;
-      color: #2c3e50;
-      text-align: center;
-    }
+        .container {
+            background: #fff;
+            padding: 30px;
+            max-width: 500px;
+            width: 100%;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
 
-    p.subtitle {
-      font-size: 1rem;
-      margin-bottom: 30px;
-      color: #555;
-      text-align: center;
-    }
+        h1 {
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+            text-align: center;
+            color: #1f2937;
+        }
 
-    form {
-      background: white;
-      padding: 25px 30px;
-      border-radius: 12px;
-      box-shadow: 0 6px 18px rgb(0 0 0 / 0.1);
-    }
+        .subtitle {
+            text-align: center;
+            font-size: 0.95rem;
+            color: #6b7280;
+            margin-bottom: 20px;
+        }
 
-    label {
-      display: block;
-      font-weight: 600;
-      margin-top: 15px;
-      margin-bottom: 6px;
-      color: #34495e;
-    }
+        form label {
+            display: block;
+            font-size: 0.95rem;
+            margin-bottom: 6px;
+            color: #374151;
+        }
 
-    input[type="text"],
-    input[type="number"],
-    textarea {
-      width: 100%;
-      padding: 10px 14px;
-      border: 1.8px solid #ccc;
-      border-radius: 8px;
-      font-size: 14px;
-      transition: border-color 0.3s ease;
-      resize: vertical;
-    }
+        form input,
+        form textarea {
+            width: 100%;
+            padding: 10px 12px;
+            margin-bottom: 15px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
 
-    input[type="text"]:focus,
-    input[type="number"]:focus,
-    textarea:focus {
-      border-color: #2c7be5;
-      outline: none;
-      box-shadow: 0 0 5px rgba(44, 123, 229, 0.5);
-    }
+        form input:focus,
+        form textarea:focus {
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+            outline: none;
+        }
 
-    textarea {
-      min-height: 80px;
-      font-family: inherit;
-    }
+        textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
 
-    /* Tombol utama */
-    .btn-primary {
-      background-color: #2c7be5;
-      color: white;
-      border: none;
-      padding: 14px 0;
-      border-radius: 50px;
-      font-weight: 700;
-      font-size: 16px;
-      cursor: pointer;
-      width: 48%;
-      transition: background-color 0.3s ease;
-    }
+        .button-group {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 10px;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
 
-    .btn-primary:hover {
-      background-color: #1a68d1;
-    }
+        .btn-primary {
+            background: #3b82f6;
+            color: white;
+            padding: 10px 18px;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: background 0.2s;
+            flex: 1;
+            text-align: center;
+        }
 
-    /* Tombol sekunder */
-    .btn-outline {
-      border: 2px solid #2c7be5;
-      color: #2c7be5;
-      background-color: transparent;
-      padding: 14px 0;
-      border-radius: 50px;
-      font-weight: 700;
-      font-size: 16px;
-      cursor: pointer;
-      width: 48%;
-      text-align: center;
-      text-decoration: none;
-      display: inline-block;
-      transition: background-color 0.3s ease, color 0.3s ease;
-    }
+        .btn-primary:hover {
+            background: #2563eb;
+        }
 
-    .btn-outline:hover {
-      background-color: #e9f2ff;
-      color: #1a68d1;
-    }
+        .btn-outline {
+            background: transparent;
+            border: 1px solid #d1d5db;
+            color: #374151;
+            padding: 10px 18px;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            text-decoration: none;
+            text-align: center;
+            transition: all 0.2s;
+            flex: 1;
+        }
 
-    /* Container tombol agar berdampingan */
-    .button-group {
-      margin-top: 30px;
-      display: flex;
-      justify-content: space-between;
-      gap: 4%;
-    }
+        .btn-outline:hover {
+            border-color: #3b82f6;
+            color: #3b82f6;
+        }
 
-    /* Informasi bawah */
-    .info-text {
-      text-align: center;
-      margin-top: 15px;
-      font-size: 13px;
-      color: #666;
-    }
-  </style>
+        .info-text {
+            margin-top: 20px;
+            font-size: 0.85rem;
+            color: #6b7280;
+            text-align: center;
+        }
+    </style>
 </head>
+
 <body>
 
-  <div class="container">
-    <h1>Formulir Pendaftaran Siswa</h1>
-    <p class="subtitle">Rumah Belajar Femi - Bimbel Calistung</p>
+    <div class="container">
+        <h1>Formulir Pendaftaran Siswa</h1>
+        <p class="subtitle">Rumah Belajar Femi - Bimbel Calistung</p>
+        @if ($errors->any())
+            <div class="alert alert-danger">
+                @foreach ($errors->all() as $err)
+                    <p>{{ $err }}</p>
+                @endforeach
+            </div>
+        @endif
+        <form action="{{ route('register.process') }}" method="post">
+            @csrf
+            <label for="username">Username</label>
+            <input type="text" id="username" name="username" placeholder="...." required />
 
-    <form action="/submit" method="post">
-      <label for="nama">Nama Lengkap</label>
-      <input type="text" id="nama" name="nama" placeholder="Contoh: Andi Putra" required />
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="...." required />
 
-      <label for="wali">Nama Wali</label>
-      <input type="text" id="wali" name="wali" placeholder="Contoh: Budi Santoso" required />
+            <label for="password" class="form-label">Password:</label>
+            <input type="password" id="password" name="password" class="form-control form-control-lg"
+                placeholder="...." required>
 
-      <label for="nohp">No Handphone</label>
-      <input type="text" id="nohp" name="nohp" placeholder="Contoh: 081234567890" required />
+            <div class="button-group">
+                <button type="submit" class="btn-primary">Kirim Pendaftaran</button>
+                <a href="/" class="btn-outline">← Kembali ke Beranda</a>
+            </div>
+        </form>
 
-      <label for="usia">Usia</label>
-      <input type="number" id="usia" name="usia" placeholder="Contoh" min="1" max="18" required />
-
-      <label for="alamat">Alamat Lengkap</label>
-      <textarea id="alamat" name="alamat" placeholder="Contoh: Jl. Melati No. 10, Pekanbaru" required></textarea>
-
-      <div class="button-group">
-        <button type="submit" class="btn-primary">Kirim Pendaftaran</button>
-        <a href="/" class="btn-outline">← Kembali ke Beranda</a>
-      </div>
-    </form>
-
-    <p class="info-text">Pastikan data yang Anda masukkan sudah benar. Admin akan memproses pendaftaran Anda dalam waktu 1x24 jam.</p>
-  </div>
+        <p class="info-text">Pastikan data yang Anda masukkan sudah benar. Admin akan memproses pendaftaran Anda dalam
+            waktu 1x24 jam.</p>
+    </div>
 
 </body>
+
 </html>

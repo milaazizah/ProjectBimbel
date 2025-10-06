@@ -171,7 +171,7 @@
     <a href="#">Tentang</a>
     <a href="#">Testimoni</a>
     <a href="#">Kontak</a>
-    <a href="/daftar">Login Daftar Sekarang</a>
+    <a href="/login">Login Daftar Sekarang</a>
   </nav>
 
   <main>
