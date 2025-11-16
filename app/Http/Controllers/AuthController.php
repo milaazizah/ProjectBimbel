@@ -41,4 +41,23 @@ class AuthController extends Controller
 
         return redirect('/login');
     }
+
+    public function checkRole()
+    {
+        if (Auth::check()) {
+
+            $role = Auth::user()->role; // Ambil nilai dari kolom 'role' di tabel users
+
+            if ($role === 'teacher') {
+                // Arahkan ke dashboard guru
+                return redirect()->route('teachers.profile');
+            }
+
+            elseif ($role === 'student') {
+                // Arahkan ke dashboard siswa
+                return redirect()->route('student.profile');
+            }
+
+        }
+    }
 }
